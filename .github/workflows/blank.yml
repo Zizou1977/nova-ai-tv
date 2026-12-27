@@ -13,20 +13,47 @@ jobs:
       - name: Récupérer le code source
         uses: actions/checkout@v4
 
-      - name: Installer aidl et dépendances système
+      - name: Configurer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Configurer Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Installer les dépendances système Buildozer, FFmpeg & aidl
         run: |
           sudo apt-get update
-          sudo apt-get install -y aidl
+          sudo apt-get install -y \
+            git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake \
+            libffi-dev libssl-dev automake gettext lld patch aidl
 
-      - name: Compiler l'APK avec Buildozer Action
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
-        with:
-          command: buildozer -v android debug
-          buildozer_version: stable
+      - name: Installer Buildozer et Cython
+        run: |
+          pip install --upgrade pip
+          pip install buildozer cython==0.29.36 virtualenv
+
+      - name: Pré-installer Android SDK Build-Tools 33.0.2 (évite erreur 38.0.0rc2)
+        run: |
+          mkdir -p ~/.buildozer/android/platform
+          cd ~/.buildozer/android/platform
+          wget -q https://google.com -O cmdtools.zip
+          mkdir -p android-sdk/cmdline-tools
+          unzip -q cmdtools.zip -d android-sdk/cmdline-tools
+          mv android-sdk/cmdline-tools/cmdline-tools android-sdk/cmdline-tools/latest
+          rm cmdtools.zip
+          yes | android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$(pwd)/android-sdk "platforms;android-33" "build-tools;33.0.2"
+
+      - name: Compiler l'APK Android avec Buildozer
+        run: |
+          buildozer -v android debug
 
       - name: Publier l'APK en Artifact téléchargeable
         uses: actions/upload-artifact@v4
         with:
           name: nova-ai-tv-apk
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
