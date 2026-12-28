@@ -24,6 +24,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Configurer Android SDK et Build-Tools 33.0.2
+        uses: android-actions/setup-android@v3
+        with:
+          packages: tools platform-tools build-tools;33.0.2 platforms;android-33
+
       - name: Installer les dependances systeme Ubuntu
         run: |
           sudo apt-get update
@@ -41,7 +46,10 @@ jobs:
           pip install "Cython==0.29.36" buildozer virtualenv
 
       - name: Compiler l APK avec Buildozer
+        env:
+          ANDROIDSDK: ${{ env.ANDROID_SDK_ROOT }}
         run: |
+          yes | sdkmanager --licenses || true
           buildozer -v android debug
 
       - name: Sauvegarder l APK genere
