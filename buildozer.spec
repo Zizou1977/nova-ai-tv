@@ -16,14 +16,15 @@ fullscreen = 1
 android.permissions = INTERNET,ACCESS_NETWORK_STATE,WAKE_LOCK
 android.manifest.application_arguments = android:usesCleartextTraffic="true"
 
-# API 33 + NDK 25b + ndk_api 24 (requis par FFmpeg / ffpyplayer sur Android)
+# Garder une combinaison stable pour Kivy 2.3.0 + ffpyplayer
+requirements = python3,kivy==2.3.0,ffpyplayer,openssl,certifi,pyjnius
+
 android.api = 33
 android.minapi = 24
 android.ndk = 25b
-android.ndk_api = 24
-android.accept_sdk_license = True
 android.archs = arm64-v8a
-android.release_artifact = apk
+android.accept_sdk_license = True
+
 
 [buildozer]
 log_level = 2
