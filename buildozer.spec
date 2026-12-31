@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json
 
 version = 1.0
-requirements = python3,kivy==2.3.0,openssl,certifi,pyjnius
+requirements = python3,kivy==2.3.1,openssl,certifi,pyjnius
 orientation = portrait
 fullscreen = 1
 
