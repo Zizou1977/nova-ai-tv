@@ -9,7 +9,7 @@ source.include_exts = py,png,jpg,kv,atlas,json,ttf
 
 version = 1.0
 
-requirements = python3,kivy==2.3.0,ffpyplayer,openssl,certifi,pyjnius
+requirements = python3,kivy==2.3.0,openssl,certifi,pyjnius
 
 orientation = landscape
 fullscreen = 1
